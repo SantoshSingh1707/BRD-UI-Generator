@@ -10,7 +10,8 @@ import {
 import { restoreProject, savedProjects, saveProject, shareLink } from './projects'
 import InlineText from './InlineText'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API = import.meta.env.VITE_API_URL ||
+  (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) ? 'http://localhost:8000' : '')
 const MAX_FILE_SIZE = 15 * 1024 * 1024
 const STAGES = ['Uploading document...', 'Reading requirements...', 'Mapping screens...', 'Building preview...']
 
